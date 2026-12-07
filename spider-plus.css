@@ -214,3 +214,12 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 .sidebar{padding-bottom:max(18px,env(safe-area-inset-bottom))}
 .footer{padding-bottom:max(18px,env(safe-area-inset-bottom))}
 @media (display-mode:standalone){.install-button{display:none!important}}
+
+/* Phone: tidy match history */
+.stat-table th{white-space:nowrap}
+.stat-table.history{min-width:680px}
+@media(max-width:620px){
+  .tracker-grid+.section-head{flex-direction:column;align-items:flex-start;gap:12px}
+  .tracker-grid+.section-head .button-row{width:100%}
+}
+.table-scroll{position:relative}

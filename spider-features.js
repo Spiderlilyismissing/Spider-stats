@@ -243,13 +243,15 @@
 
   // Native install prompt when supported; otherwise provide plain browser steps.
   const installButton=document.querySelector('#installButton');let installPrompt=null;
+  const inApp=/SpiderStatsApp\//.test(navigator.userAgent);
+  if(inApp){document.documentElement.classList.add('in-app');if(installButton)installButton.hidden=true;}
   if(installButton&&window.matchMedia('(display-mode: standalone)').matches)installButton.hidden=true;
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
   installButton?.addEventListener('click',async()=>{
+    if(/Android/i.test(navigator.userAgent)){location.href='download.html';return;}
     if(installPrompt){installPrompt.prompt();const result=await installPrompt.userChoice;installPrompt=null;if(result.outcome==='accepted')toast('Spider Stats is installing.');return;}
     if(window.matchMedia('(display-mode: standalone)').matches){toast('Spider Stats is already installed.');return;}
-    const phone=/Android|iPhone|iPad/i.test(navigator.userAgent);
-    toast(phone ? 'On your phone, open the browser menu and choose Install app or Add to Home Screen.' : 'In Chrome, choose Install Spider Stats from the browser menu. The site needs an HTTPS address to install on other devices.');
+    location.href='download.html';
   });
   window.addEventListener('appinstalled',()=>{installPrompt=null;if(installButton)installButton.hidden=true;toast('Spider Stats was installed.');});
 

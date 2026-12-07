@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'io.github.spiderlilyismissing.spiderstats'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.spiderlilyismissing.spiderstats'
+        minSdk 24
+        targetSdk 34
+        versionCode runNumber
+        versionName "2.0.${runNumber}"
+    }
+
+    signingConfigs {
+        release {
+            def store = System.getenv('SIGNING_STORE_FILE')
+            if (store) {
+                storeFile file(store)
+                storePassword System.getenv('SIGNING_PASSWORD')
+                keyAlias System.getenv('SIGNING_KEY_ALIAS') ?: 'spiderstats'
+                keyPassword System.getenv('SIGNING_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

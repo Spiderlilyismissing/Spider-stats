@@ -1,13 +1,13 @@
 /* Spider Stats service worker.
    Opens instantly from the cache, then refreshes cached files in the background
    (stale-while-revalidate). Images are cache-first because they never change. */
-const CACHE_NAME = 'spider-stats-v61';
+const CACHE_NAME = 'spider-stats-v63';
 const CACHE_PREFIXES = ['spider-shell-', 'spider-stats-'];
 const SHELL = [
-  './', './index.html', './styles.css?v=61', './spider-plus.css?v=61', './game-data.js?v=3', './rank-art.js?v=4', './app.js?v=61',
-  './artwork.js?v=11', './spider-features.js?v=61', './privacy-bootstrap.js?v=3', './collection-catalog.json?v=3',
+  './', './index.html', './styles.css?v=63', './spider-plus.css?v=63', './game-data.js?v=3', './rank-art.js?v=4', './app.js?v=63',
+  './artwork.js?v=11', './spider-features.js?v=63', './privacy-bootstrap.js?v=3', './collection-catalog.json?v=3',
   './artwork-manifest.json?v=2', './manifest.webmanifest', './icon.svg', './spider-logo.svg', './icons/icon-192.png', './icons/apple-touch-icon.png',
-  './connect.html', './connect.css', './connect.js'
+  './connect.html', './connect.css', './connect.js', './download.html', './download.js', './icons/icon-512.png'
 ];
 
 self.addEventListener('install', event => {
@@ -49,10 +49,10 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const isPage = request.mode === 'navigate';
-    const key = isPage ? './index.html' : request;
-    const cached = isPage
-      ? (url.pathname.endsWith('connect.html') ? await cache.match(request) : await cache.match('./index.html'))
-      : await cache.match(request);
+    // The home page is one app shell (#routes); other pages such as download.html are cached by their own URL.
+    const file = url.pathname.split('/').pop();
+    const key = isPage ? (!file || file === 'index.html' ? './index.html' : './' + file) : request;
+    const cached = await cache.match(key);
 
     if (request.destination === 'image') {
       if (cached) return cached;
@@ -63,10 +63,10 @@ self.addEventListener('fetch', event => {
 
     // Pages, scripts, styles and data: answer from cache now, update for next time.
     if (cached) {
-      event.waitUntil(refresh(cache, request, isPage && !url.pathname.endsWith('connect.html') ? key : request));
+      event.waitUntil(refresh(cache, request, key));
       return cached;
     }
-    const fresh = await refresh(cache, request, isPage && !url.pathname.endsWith('connect.html') ? key : request);
+    const fresh = await refresh(cache, request, key);
     if (fresh) return fresh;
     const fallback = isPage ? await cache.match('./index.html') : null;
     if (fallback) return fallback;
