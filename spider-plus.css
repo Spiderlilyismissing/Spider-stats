@@ -193,3 +193,24 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .grid.four-up{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1100px){.grid.four-up{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.grid.four-up{grid-template-columns:1fr}}
+
+/* Smooth, cheap page entry (opacity and a tiny lift only) */
+.page-enter{animation:pageIn .18s ease-out both}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.page-enter{animation:none}}
+
+/* Let the browser skip drawing cards that are off screen */
+.collection-grid>.collection-card{content-visibility:auto;contain-intrinsic-size:auto 230px}
+.collection-grid>.collection-card-playercard{contain-intrinsic-size:auto 420px}
+.lore-agent-buttons,.map-agent-pick-list{contain:content}
+
+/* New-version banner */
+.update-banner{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;border-radius:12px;background:#151a28;border:1px solid rgba(var(--accent-rgb),.55);box-shadow:0 18px 40px -16px rgba(0,0,0,.9);color:#eef0f5;font-size:14px;max-width:calc(100vw - 28px)}
+.update-banner button{border:0;border-radius:8px;padding:8px 14px;background:var(--accent);color:#fff;font-weight:800;cursor:pointer}
+
+/* Installed-app niceties: safe areas, no tap flash, no rubber-band glow */
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+.topbar{padding-top:max(12px,env(safe-area-inset-top))}
+.sidebar{padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.footer{padding-bottom:max(18px,env(safe-area-inset-bottom))}
+@media (display-mode:standalone){.install-button{display:none!important}}

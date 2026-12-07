@@ -5,6 +5,7 @@
   const originalRender = window.render;
   const originalNav = window.nav;
   let catalog = null;
+  let catalogLoading = null;
   let activeCollection = 'buddies';
   let activeInventory = 'guns';
   let pageNumber = 0;
@@ -175,8 +176,9 @@
     return `${pageHead('2026 RELEASE ARCHIVE','PATCH UPDATES','Browse the 2026 releases in a compact archive. Open a patch to see its main changes, grouped into clear topics.') }<section class="patch-feature card"><div class="patch-feature-art">${patchArtwork(p)}</div><div class="patch-feature-copy"><div class="card-kicker">PATCH ${esc(p.version)} · ${esc(p.date)}</div><h2>${esc(p.title)}</h2><p>${p.groups.length} topics · short in-app summaries</p></div></section><div class="patch-change-grid">${p.groups.map(([g,t])=>`<article class="patch-change"><span>${esc(g)}</span><p>${esc(t)}</p></article>`).join('')}</div><details class="patch-archive-browser"><summary>Browse all 2026 patches <span>${patchArchive.length} releases</span></summary><div class="patch-archive-list">${patchArchive.map(x=>`<button class="patch-archive-item ${x.version===p.version?'active':''}" data-archive="${esc(x.version)}"><span class="patch-archive-thumb">${patchArtwork(x)}</span><span class="patch-archive-version">PATCH ${esc(x.version)}</span><b>${esc(x.title)}</b><i>${esc(x.date)}</i></button>`).join('')}</div></details><p class="guide-source">These are original Spider Stats illustrations and concise summaries, not copied Riot patch-note artwork or full official text. Riot’s IP rules restrict game art in apps without the required permission, so official patch images are not bundled here.</p>`;
   }
   function customRender() {
+    if (!catalog && featurePages.has(activePage) && !['lore','creator'].includes(activePage) && typeof loadCatalog==='function') loadCatalog();
     if (featurePages.has(activePage)) content.innerHTML = activePage==='inventory'?inventoryPage():activePage==='lore'?lorePage():activePage==='creator'?creatorPage():itemPage(activePage);
-    else if (activePage==='patches') { const p=patchArchive.find(x=>x.version===selectedArchive)||patchArchive[0];document.documentElement.style.setProperty('--accent',p.accent);document.documentElement.style.setProperty('--accent-rgb',p.accentRgb);document.documentElement.style.setProperty('--glow',`rgba(${p.accentRgb},.24)`);document.querySelector('meta[name="theme-color"]').content=p.accent;content.innerHTML=patchPage(); }
+    else if (activePage==='patches') { const p=patchArchive.find(x=>x.version===selectedArchive)||patchArchive[0];document.documentElement.style.setProperty('--accent',p.accent);document.documentElement.style.setProperty('--accent-rgb',p.accentRgb);document.documentElement.style.setProperty('--glow',`rgba(${p.accentRgb},.24)`);content.innerHTML=patchPage(); }
     else { applyTheme(patchData[0]); return originalRender(); }
   }
   window.render=customRender;
@@ -186,7 +188,7 @@
     document.querySelectorAll('.nav-link[data-page]').forEach(n=>{const current=n.dataset.page===page;n.classList.toggle('active',current);if(current)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');});
     document.querySelector('#crumb').textContent=titles[page]||'COLLECTIONS';
     document.querySelector('#sidebar').classList.remove('open');document.querySelector('#menuButton').setAttribute('aria-expanded','false');
-    query='';pageNumber=0;onlyUnowned=false;onlyWishlist=false;weaponFilter='All';tierFilter='All';showAllItems=false;customRender();window.scrollTo(0,0);
+    content.classList.remove('page-enter');void content.offsetWidth;content.classList.add('page-enter');query='';pageNumber=0;onlyUnowned=false;onlyWishlist=false;weaponFilter='All';tierFilter='All';showAllItems=false;customRender();window.scrollTo(0,0);
   };
   let searchTimer;content.addEventListener('input',e=>{if(e.target.id==='collectionSearch'){query=e.target.value;pageNumber=0;clearTimeout(searchTimer);searchTimer=setTimeout(refreshResults,120);}else if(e.target.matches('.lore-agent-search')){const q=e.target.value.trim().toLowerCase(),panel=e.target.closest('.lore-world-details');panel.querySelectorAll('[data-lore-world-agent]').forEach(button=>button.hidden=!button.dataset.loreWorldAgent.split(':').slice(1).join(':').toLowerCase().includes(q));}});
   content.addEventListener('change',e=>{if(e.target.id==='weaponFilter'){weaponFilter=e.target.value;pageNumber=0;refreshResults();}if(e.target.id==='tierFilter'){tierFilter=e.target.value;pageNumber=0;refreshResults();}});
@@ -258,5 +260,14 @@
   window.addEventListener('popstate',()=>{const page=location.hash.slice(1)||'home';if(routes.has(page)&&page!==activePage)baseNav(page);});
   { const start=location.hash.slice(1); if(routes.has(start)&&start!=='home')baseNav(start); }
 
-  fetch('./collection-catalog.json?v=3').then(r=>{if(!r.ok)throw new Error('catalog');return r.json();}).then(x=>{catalog=x;if(featurePages.has(activePage))customRender();}).catch(()=>{catalog={weapons:[],categories:{guns:[],skinVariants:[],buddies:[],sprays:[],flexes:[],cards:[],bundles:[]}};if(featurePages.has(activePage))customRender();});
+  // The collection list is large, so it loads when a collection page needs it or once the browser is idle.
+  function loadCatalog(){
+    if(catalogLoading)return catalogLoading;
+    catalogLoading=fetch('./collection-catalog.json?v=3').then(r=>{if(!r.ok)throw new Error('catalog');return r.json();}).then(x=>{catalog=x;}).catch(()=>{catalog={weapons:[],categories:{guns:[],skinVariants:[],buddies:[],sprays:[],flexes:[],cards:[],bundles:[]}};}).then(()=>{if(featurePages.has(activePage))customRender();});
+    return catalogLoading;
+  }
+  window.spiderLoadCatalog=loadCatalog;
+  if(featurePages.has(activePage))loadCatalog();
+  else if('requestIdleCallback' in window)requestIdleCallback(()=>loadCatalog(),{timeout:5000});
+  else setTimeout(loadCatalog,2500);
 })();

@@ -1,328 +1,328 @@
 {
   "agents": {
     "Astra": {
-      "portrait": "./astra/portrait.png",
+      "portrait": "./astra/portrait.webp",
       "abilities": {
-        "Gravity Well": "./astra/abilities/gravity-well.png",
-        "Nova Pulse": "./astra/abilities/nova-pulse.png",
-        "Nebula / Dissipate": "./astra/abilities/nebula-dissipate.png",
-        "Cosmic Divide": "./astra/abilities/cosmic-divide.png"
+        "Gravity Well": "./astra/abilities/gravity-well.webp",
+        "Nova Pulse": "./astra/abilities/nova-pulse.webp",
+        "Nebula / Dissipate": "./astra/abilities/nebula-dissipate.webp",
+        "Cosmic Divide": "./astra/abilities/cosmic-divide.webp"
       }
     },
     "Breach": {
-      "portrait": "./breach/portrait.png",
+      "portrait": "./breach/portrait.webp",
       "abilities": {
-        "Aftershock": "./breach/abilities/aftershock.png",
-        "Flashpoint": "./breach/abilities/flashpoint.png",
-        "Fault Line": "./breach/abilities/fault-line.png",
-        "Rolling Thunder": "./breach/abilities/rolling-thunder.png"
+        "Aftershock": "./breach/abilities/aftershock.webp",
+        "Flashpoint": "./breach/abilities/flashpoint.webp",
+        "Fault Line": "./breach/abilities/fault-line.webp",
+        "Rolling Thunder": "./breach/abilities/rolling-thunder.webp"
       }
     },
     "Brimstone": {
-      "portrait": "./brimstone/portrait.png",
+      "portrait": "./brimstone/portrait.webp",
       "abilities": {
-        "Stim Beacon": "./brimstone/abilities/stim-beacon.png",
-        "Incendiary": "./brimstone/abilities/incendiary.png",
-        "Sky Smoke": "./brimstone/abilities/sky-smoke.png",
-        "Orbital Strike": "./brimstone/abilities/orbital-strike.png"
+        "Stim Beacon": "./brimstone/abilities/stim-beacon.webp",
+        "Incendiary": "./brimstone/abilities/incendiary.webp",
+        "Sky Smoke": "./brimstone/abilities/sky-smoke.webp",
+        "Orbital Strike": "./brimstone/abilities/orbital-strike.webp"
       }
     },
     "Chamber": {
-      "portrait": "./chamber/portrait.png",
+      "portrait": "./chamber/portrait.webp",
       "abilities": {
-        "Trademark": "./chamber/abilities/trademark.png",
-        "Headhunter": "./chamber/abilities/headhunter.png",
-        "Rendezvous": "./chamber/abilities/rendezvous.png",
-        "Tour de Force": "./chamber/abilities/tour-de-force.png"
+        "Trademark": "./chamber/abilities/trademark.webp",
+        "Headhunter": "./chamber/abilities/headhunter.webp",
+        "Rendezvous": "./chamber/abilities/rendezvous.webp",
+        "Tour de Force": "./chamber/abilities/tour-de-force.webp"
       }
     },
     "Clove": {
-      "portrait": "./clove/portrait.png",
+      "portrait": "./clove/portrait.webp",
       "abilities": {
-        "Meddle": "./clove/abilities/meddle.png",
-        "Pick-me-up": "./clove/abilities/pick-me-up.png",
-        "Ruse": "./clove/abilities/ruse.png",
-        "Not Dead Yet": "./clove/abilities/not-dead-yet.png"
+        "Meddle": "./clove/abilities/meddle.webp",
+        "Pick-me-up": "./clove/abilities/pick-me-up.webp",
+        "Ruse": "./clove/abilities/ruse.webp",
+        "Not Dead Yet": "./clove/abilities/not-dead-yet.webp"
       }
     },
     "Cypher": {
-      "portrait": "./cypher/portrait.png",
+      "portrait": "./cypher/portrait.webp",
       "abilities": {
-        "Cyber Cage": "./cypher/abilities/cyber-cage.png",
-        "Trapwire": "./cypher/abilities/trapwire.png",
-        "Spycam": "./cypher/abilities/spycam.png",
-        "Neural Theft": "./cypher/abilities/neural-theft.png"
+        "Cyber Cage": "./cypher/abilities/cyber-cage.webp",
+        "Trapwire": "./cypher/abilities/trapwire.webp",
+        "Spycam": "./cypher/abilities/spycam.webp",
+        "Neural Theft": "./cypher/abilities/neural-theft.webp"
       }
     },
     "Deadlock": {
-      "portrait": "./deadlock/portrait.png",
+      "portrait": "./deadlock/portrait.webp",
       "abilities": {
-        "GravNet": "./deadlock/abilities/gravnet.png",
-        "Sonic Sensor": "./deadlock/abilities/sonic-sensor.png",
-        "Barrier Mesh": "./deadlock/abilities/barrier-mesh.png",
-        "Annihilation": "./deadlock/abilities/annihilation.png"
+        "GravNet": "./deadlock/abilities/gravnet.webp",
+        "Sonic Sensor": "./deadlock/abilities/sonic-sensor.webp",
+        "Barrier Mesh": "./deadlock/abilities/barrier-mesh.webp",
+        "Annihilation": "./deadlock/abilities/annihilation.webp"
       }
     },
     "Fade": {
-      "portrait": "./fade/portrait.png",
+      "portrait": "./fade/portrait.webp",
       "abilities": {
-        "Prowler": "./fade/abilities/prowler.png",
-        "Seize": "./fade/abilities/seize.png",
-        "Haunt": "./fade/abilities/haunt.png",
-        "Nightfall": "./fade/abilities/nightfall.png"
+        "Prowler": "./fade/abilities/prowler.webp",
+        "Seize": "./fade/abilities/seize.webp",
+        "Haunt": "./fade/abilities/haunt.webp",
+        "Nightfall": "./fade/abilities/nightfall.webp"
       }
     },
     "Gekko": {
-      "portrait": "./gekko/portrait.png",
+      "portrait": "./gekko/portrait.webp",
       "abilities": {
-        "Mosh Pit": "./gekko/abilities/mosh-pit.png",
-        "Wingman": "./gekko/abilities/wingman.png",
-        "Dizzy": "./gekko/abilities/dizzy.png",
-        "Thrash": "./gekko/abilities/thrash.png"
+        "Mosh Pit": "./gekko/abilities/mosh-pit.webp",
+        "Wingman": "./gekko/abilities/wingman.webp",
+        "Dizzy": "./gekko/abilities/dizzy.webp",
+        "Thrash": "./gekko/abilities/thrash.webp"
       }
     },
     "Harbor": {
-      "portrait": "./harbor/portrait.png",
+      "portrait": "./harbor/portrait.webp",
       "abilities": {
-        "Cove": "./harbor/abilities/cove.png",
-        "High Tide": "./harbor/abilities/high-tide.png",
-        "Reckoning": "./harbor/abilities/reckoning.png"
+        "Cove": "./harbor/abilities/cove.webp",
+        "High Tide": "./harbor/abilities/high-tide.webp",
+        "Reckoning": "./harbor/abilities/reckoning.webp"
       }
     },
     "Iso": {
-      "portrait": "./iso/portrait.png",
+      "portrait": "./iso/portrait.webp",
       "abilities": {
-        "Contingency": "./iso/abilities/contingency.png",
-        "Undercut": "./iso/abilities/undercut.png",
-        "Double Tap": "./iso/abilities/double-tap.png",
-        "Kill Contract": "./iso/abilities/kill-contract.png"
+        "Contingency": "./iso/abilities/contingency.webp",
+        "Undercut": "./iso/abilities/undercut.webp",
+        "Double Tap": "./iso/abilities/double-tap.webp",
+        "Kill Contract": "./iso/abilities/kill-contract.webp"
       }
     },
     "Jett": {
-      "portrait": "./jett/portrait.png",
+      "portrait": "./jett/portrait.webp",
       "abilities": {
-        "Cloudburst": "./jett/abilities/cloudburst.png",
-        "Updraft": "./jett/abilities/updraft.png",
-        "Tailwind": "./jett/abilities/tailwind.png",
-        "Blade Storm": "./jett/abilities/blade-storm.png"
+        "Cloudburst": "./jett/abilities/cloudburst.webp",
+        "Updraft": "./jett/abilities/updraft.webp",
+        "Tailwind": "./jett/abilities/tailwind.webp",
+        "Blade Storm": "./jett/abilities/blade-storm.webp"
       }
     },
     "KAY/O": {
-      "portrait": "./kay-o/portrait.png",
+      "portrait": "./kay-o/portrait.webp",
       "abilities": {
-        "FRAG/ment": "./kay-o/abilities/frag-ment.png",
-        "FLASH/drive": "./kay-o/abilities/flash-drive.png",
-        "ZERO/point": "./kay-o/abilities/zero-point.png",
-        "NULL/cmd": "./kay-o/abilities/null-cmd.png"
+        "FRAG/ment": "./kay-o/abilities/frag-ment.webp",
+        "FLASH/drive": "./kay-o/abilities/flash-drive.webp",
+        "ZERO/point": "./kay-o/abilities/zero-point.webp",
+        "NULL/cmd": "./kay-o/abilities/null-cmd.webp"
       }
     },
     "Killjoy": {
-      "portrait": "./killjoy/portrait.png",
+      "portrait": "./killjoy/portrait.webp",
       "abilities": {
-        "Nanoswarm": "./killjoy/abilities/nanoswarm.png",
-        "Alarmbot": "./killjoy/abilities/alarmbot.png",
-        "Turret": "./killjoy/abilities/turret.png",
-        "Lockdown": "./killjoy/abilities/lockdown.png"
+        "Nanoswarm": "./killjoy/abilities/nanoswarm.webp",
+        "Alarmbot": "./killjoy/abilities/alarmbot.webp",
+        "Turret": "./killjoy/abilities/turret.webp",
+        "Lockdown": "./killjoy/abilities/lockdown.webp"
       }
     },
     "Miks": {
-      "portrait": "./miks/portrait.png",
+      "portrait": "./miks/portrait.webp",
       "abilities": {
-        "Harmonize": "./miks/abilities/harmonize.png",
-        "M-Pulse": "./miks/abilities/m-pulse.png",
-        "Waveform": "./miks/abilities/waveform.png",
-        "Bassquake": "./miks/abilities/bassquake.png"
+        "Harmonize": "./miks/abilities/harmonize.webp",
+        "M-Pulse": "./miks/abilities/m-pulse.webp",
+        "Waveform": "./miks/abilities/waveform.webp",
+        "Bassquake": "./miks/abilities/bassquake.webp"
       }
     },
     "Neon": {
-      "portrait": "./neon/portrait.png",
+      "portrait": "./neon/portrait.webp",
       "abilities": {
-        "Fast Lane": "./neon/abilities/fast-lane.png",
-        "Relay Bolt": "./neon/abilities/relay-bolt.png",
-        "High Gear": "./neon/abilities/high-gear.png",
-        "Overdrive": "./neon/abilities/overdrive.png"
+        "Fast Lane": "./neon/abilities/fast-lane.webp",
+        "Relay Bolt": "./neon/abilities/relay-bolt.webp",
+        "High Gear": "./neon/abilities/high-gear.webp",
+        "Overdrive": "./neon/abilities/overdrive.webp"
       }
     },
     "Omen": {
-      "portrait": "./omen/portrait.png",
+      "portrait": "./omen/portrait.webp",
       "abilities": {
-        "Shrouded Step": "./omen/abilities/shrouded-step.png",
-        "Paranoia": "./omen/abilities/paranoia.png",
-        "Dark Cover": "./omen/abilities/dark-cover.png",
-        "From the Shadows": "./omen/abilities/from-the-shadows.png"
+        "Shrouded Step": "./omen/abilities/shrouded-step.webp",
+        "Paranoia": "./omen/abilities/paranoia.webp",
+        "Dark Cover": "./omen/abilities/dark-cover.webp",
+        "From the Shadows": "./omen/abilities/from-the-shadows.webp"
       }
     },
     "Phoenix": {
-      "portrait": "./phoenix/portrait.png",
+      "portrait": "./phoenix/portrait.webp",
       "abilities": {
-        "Blaze": "./phoenix/abilities/blaze.png",
-        "Curveball": "./phoenix/abilities/curveball.png",
-        "Hot Hands": "./phoenix/abilities/hot-hands.png",
-        "Run it Back": "./phoenix/abilities/run-it-back.png"
+        "Blaze": "./phoenix/abilities/blaze.webp",
+        "Curveball": "./phoenix/abilities/curveball.webp",
+        "Hot Hands": "./phoenix/abilities/hot-hands.webp",
+        "Run it Back": "./phoenix/abilities/run-it-back.webp"
       }
     },
     "Raze": {
-      "portrait": "./raze/portrait.png",
+      "portrait": "./raze/portrait.webp",
       "abilities": {
-        "Boom Bot": "./raze/abilities/boom-bot.png",
-        "Blast Pack": "./raze/abilities/blast-pack.png",
-        "Paint Shells": "./raze/abilities/paint-shells.png",
-        "Showstopper": "./raze/abilities/showstopper.png"
+        "Boom Bot": "./raze/abilities/boom-bot.webp",
+        "Blast Pack": "./raze/abilities/blast-pack.webp",
+        "Paint Shells": "./raze/abilities/paint-shells.webp",
+        "Showstopper": "./raze/abilities/showstopper.webp"
       }
     },
     "Reyna": {
-      "portrait": "./reyna/portrait.png",
+      "portrait": "./reyna/portrait.webp",
       "abilities": {
-        "Leer": "./reyna/abilities/leer.png",
-        "Devour": "./reyna/abilities/devour.png",
-        "Dismiss": "./reyna/abilities/dismiss.png",
-        "Empress": "./reyna/abilities/empress.png"
+        "Leer": "./reyna/abilities/leer.webp",
+        "Devour": "./reyna/abilities/devour.webp",
+        "Dismiss": "./reyna/abilities/dismiss.webp",
+        "Empress": "./reyna/abilities/empress.webp"
       }
     },
     "Sage": {
-      "portrait": "./sage/portrait.png",
+      "portrait": "./sage/portrait.webp",
       "abilities": {
-        "Barrier Orb": "./sage/abilities/barrier-orb.png",
-        "Slow Orb": "./sage/abilities/slow-orb.png",
-        "Healing Orb": "./sage/abilities/healing-orb.png",
-        "Resurrection": "./sage/abilities/resurrection.png"
+        "Barrier Orb": "./sage/abilities/barrier-orb.webp",
+        "Slow Orb": "./sage/abilities/slow-orb.webp",
+        "Healing Orb": "./sage/abilities/healing-orb.webp",
+        "Resurrection": "./sage/abilities/resurrection.webp"
       }
     },
     "Skye": {
-      "portrait": "./skye/portrait.png",
+      "portrait": "./skye/portrait.webp",
       "abilities": {
-        "Trailblazer": "./skye/abilities/trailblazer.png",
-        "Guiding Light": "./skye/abilities/guiding-light.png",
-        "Regrowth": "./skye/abilities/regrowth.png",
-        "Seekers": "./skye/abilities/seekers.png"
+        "Trailblazer": "./skye/abilities/trailblazer.webp",
+        "Guiding Light": "./skye/abilities/guiding-light.webp",
+        "Regrowth": "./skye/abilities/regrowth.webp",
+        "Seekers": "./skye/abilities/seekers.webp"
       }
     },
     "Sova": {
-      "portrait": "./sova/portrait.png",
+      "portrait": "./sova/portrait.webp",
       "abilities": {
-        "Owl Drone": "./sova/abilities/owl-drone.png",
-        "Shock Bolt": "./sova/abilities/shock-bolt.png",
-        "Recon Bolt": "./sova/abilities/recon-bolt.png",
-        "Hunter’s Fury": "./sova/abilities/hunter-s-fury.png"
+        "Owl Drone": "./sova/abilities/owl-drone.webp",
+        "Shock Bolt": "./sova/abilities/shock-bolt.webp",
+        "Recon Bolt": "./sova/abilities/recon-bolt.webp",
+        "Hunter’s Fury": "./sova/abilities/hunter-s-fury.webp"
       }
     },
     "Tejo": {
-      "portrait": "./tejo/portrait.png",
+      "portrait": "./tejo/portrait.webp",
       "abilities": {
-        "Stealth Drone": "./tejo/abilities/stealth-drone.png",
-        "Special Delivery": "./tejo/abilities/special-delivery.png",
-        "Guided Salvo": "./tejo/abilities/guided-salvo.png",
-        "Armageddon": "./tejo/abilities/armageddon.png"
+        "Stealth Drone": "./tejo/abilities/stealth-drone.webp",
+        "Special Delivery": "./tejo/abilities/special-delivery.webp",
+        "Guided Salvo": "./tejo/abilities/guided-salvo.webp",
+        "Armageddon": "./tejo/abilities/armageddon.webp"
       }
     },
     "Veto": {
-      "portrait": "./veto/portrait.png",
+      "portrait": "./veto/portrait.webp",
       "abilities": {
-        "Chokehold": "./veto/abilities/chokehold.png",
-        "Crosscut": "./veto/abilities/crosscut.png",
-        "Interceptor": "./veto/abilities/interceptor.png",
-        "Evolution": "./veto/abilities/evolution.png"
+        "Chokehold": "./veto/abilities/chokehold.webp",
+        "Crosscut": "./veto/abilities/crosscut.webp",
+        "Interceptor": "./veto/abilities/interceptor.webp",
+        "Evolution": "./veto/abilities/evolution.webp"
       }
     },
     "Viper": {
-      "portrait": "./viper/portrait.png",
+      "portrait": "./viper/portrait.webp",
       "abilities": {
-        "Snake Bite": "./viper/abilities/snake-bite.png",
-        "Poison Cloud": "./viper/abilities/poison-cloud.png",
-        "Toxic Screen": "./viper/abilities/toxic-screen.png",
-        "Viper’s Pit": "./viper/abilities/viper-s-pit.png"
+        "Snake Bite": "./viper/abilities/snake-bite.webp",
+        "Poison Cloud": "./viper/abilities/poison-cloud.webp",
+        "Toxic Screen": "./viper/abilities/toxic-screen.webp",
+        "Viper’s Pit": "./viper/abilities/viper-s-pit.webp"
       }
     },
     "Vyse": {
-      "portrait": "./vyse/portrait.png",
+      "portrait": "./vyse/portrait.webp",
       "abilities": {
-        "Razorvine": "./vyse/abilities/razorvine.png",
-        "Shear": "./vyse/abilities/shear.png",
-        "Arc Rose": "./vyse/abilities/arc-rose.png",
-        "Steel Garden": "./vyse/abilities/steel-garden.png"
+        "Razorvine": "./vyse/abilities/razorvine.webp",
+        "Shear": "./vyse/abilities/shear.webp",
+        "Arc Rose": "./vyse/abilities/arc-rose.webp",
+        "Steel Garden": "./vyse/abilities/steel-garden.webp"
       }
     },
     "Waylay": {
-      "portrait": "./waylay/portrait.png",
+      "portrait": "./waylay/portrait.webp",
       "abilities": {
-        "Saturate": "./waylay/abilities/saturate.png",
-        "Lightspeed": "./waylay/abilities/lightspeed.png",
-        "Refract": "./waylay/abilities/refract.png",
-        "Convergent Paths": "./waylay/abilities/convergent-paths.png"
+        "Saturate": "./waylay/abilities/saturate.webp",
+        "Lightspeed": "./waylay/abilities/lightspeed.webp",
+        "Refract": "./waylay/abilities/refract.webp",
+        "Convergent Paths": "./waylay/abilities/convergent-paths.webp"
       }
     },
     "Yoru": {
-      "portrait": "./yoru/portrait.png",
+      "portrait": "./yoru/portrait.webp",
       "abilities": {
-        "Fakeout": "./yoru/abilities/fakeout.png",
-        "Blindside": "./yoru/abilities/blindside.png",
-        "Gatecrash": "./yoru/abilities/gatecrash.png",
-        "Dimensional Drift": "./yoru/abilities/dimensional-drift.png"
+        "Fakeout": "./yoru/abilities/fakeout.webp",
+        "Blindside": "./yoru/abilities/blindside.webp",
+        "Gatecrash": "./yoru/abilities/gatecrash.webp",
+        "Dimensional Drift": "./yoru/abilities/dimensional-drift.webp"
       }
     },
     "Hush": {
-      "portrait": "./hush/portrait.png",
+      "portrait": "./hush/portrait.webp",
       "abilities": {
-        "Telekinesis (passive)": "./hush/abilities/telekinesis.png",
-        "Displacement": "./hush/abilities/displacement.png",
-        "Flashbulb": "./hush/abilities/flashbulb.png",
-        "Flow": "./hush/abilities/flow.png",
-        "Suspension": "./hush/abilities/suspension.png"
+        "Telekinesis (passive)": "./hush/abilities/telekinesis.webp",
+        "Displacement": "./hush/abilities/displacement.webp",
+        "Flashbulb": "./hush/abilities/flashbulb.webp",
+        "Flow": "./hush/abilities/flow.webp",
+        "Suspension": "./hush/abilities/suspension.webp"
       }
     }
   },
   "maps": {
     "Abyss": {
-      "splash": "./abyss/splash.png",
-      "minimap": "./abyss/minimap.png"
+      "splash": "./abyss/splash.webp",
+      "minimap": "./abyss/minimap.webp"
     },
     "Ascent": {
-      "splash": "./ascent/splash.png",
-      "minimap": "./ascent/minimap.png"
+      "splash": "./ascent/splash.webp",
+      "minimap": "./ascent/minimap.webp"
     },
     "Bind": {
-      "splash": "./bind/splash.png",
-      "minimap": "./bind/minimap.png"
+      "splash": "./bind/splash.webp",
+      "minimap": "./bind/minimap.webp"
     },
     "Breeze": {
-      "splash": "./breeze/splash.png",
-      "minimap": "./breeze/minimap.png"
+      "splash": "./breeze/splash.webp",
+      "minimap": "./breeze/minimap.webp"
     },
     "Corrode": {
-      "splash": "./corrode/splash.png",
-      "minimap": "./corrode/minimap.png"
+      "splash": "./corrode/splash.webp",
+      "minimap": "./corrode/minimap.webp"
     },
     "Fracture": {
-      "splash": "./fracture/splash.png",
-      "minimap": "./fracture/minimap.png"
+      "splash": "./fracture/splash.webp",
+      "minimap": "./fracture/minimap.webp"
     },
     "Haven": {
-      "splash": "./haven/splash.png",
-      "minimap": "./haven/minimap.png"
+      "splash": "./haven/splash.webp",
+      "minimap": "./haven/minimap.webp"
     },
     "Icebox": {
-      "splash": "./icebox/splash.png",
-      "minimap": "./icebox/minimap.png"
+      "splash": "./icebox/splash.webp",
+      "minimap": "./icebox/minimap.webp"
     },
     "Lotus": {
-      "splash": "./lotus/splash.png",
-      "minimap": "./lotus/minimap.png"
+      "splash": "./lotus/splash.webp",
+      "minimap": "./lotus/minimap.webp"
     },
     "Pearl": {
-      "splash": "./pearl/splash.png",
-      "minimap": "./pearl/minimap.png"
+      "splash": "./pearl/splash.webp",
+      "minimap": "./pearl/minimap.webp"
     },
     "Split": {
-      "splash": "./split/splash.png",
-      "minimap": "./split/minimap.png"
+      "splash": "./split/splash.webp",
+      "minimap": "./split/minimap.webp"
     },
     "Sunset": {
-      "splash": "./sunset/splash.png",
-      "minimap": "./sunset/minimap.png"
+      "splash": "./sunset/splash.webp",
+      "minimap": "./sunset/minimap.webp"
     },
     "Summit": {
-      "splash": "./summit/splash.png",
-      "minimap": "./summit/minimap.png"
+      "splash": "./summit/splash.webp",
+      "minimap": "./summit/minimap.webp"
     }
   }
 }

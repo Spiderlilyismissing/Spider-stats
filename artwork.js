@@ -97,7 +97,7 @@
 
   new MutationObserver(decorate).observe(document.querySelector('#pageContent') || document.body, { childList: true, subtree: true });
   decorate();
-  fetch('./artwork-manifest.json').then(response => response.ok ? response.json() : null).then(data => {
+  fetch('./artwork-manifest.json?v=2').then(response => response.ok ? response.json() : null).then(data => {
     if (data) { catalog = data; window.spiderArtworkManifest = data; }
     decorate();
   }).catch(() => { /* Local placeholders stay visible when the artwork manifest is unavailable. */ });
