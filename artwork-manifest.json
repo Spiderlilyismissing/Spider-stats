@@ -203,7 +203,7 @@
         "Owl Drone": "./sova/abilities/owl-drone.png",
         "Shock Bolt": "./sova/abilities/shock-bolt.png",
         "Recon Bolt": "./sova/abilities/recon-bolt.png",
-        "Hunterâ€™s Fury": "./sova/abilities/hunter-s-fury.png"
+        "Hunter’s Fury": "./sova/abilities/hunter-s-fury.png"
       }
     },
     "Tejo": {
@@ -230,7 +230,7 @@
         "Snake Bite": "./viper/abilities/snake-bite.png",
         "Poison Cloud": "./viper/abilities/poison-cloud.png",
         "Toxic Screen": "./viper/abilities/toxic-screen.png",
-        "Viperâ€™s Pit": "./viper/abilities/viper-s-pit.png"
+        "Viper’s Pit": "./viper/abilities/viper-s-pit.png"
       }
     },
     "Vyse": {

@@ -1,13 +1,20 @@
-/* Spider Stats: network-first app files, cached images and offline fallback. */
-const CACHE_NAME = 'spider-stats-redesign-53';
+/* Spider Stats service worker.
+   Opens instantly from the cache, then refreshes cached files in the background
+   (stale-while-revalidate). Images are cache-first because they never change. */
+const CACHE_NAME = 'spider-stats-v60';
 const CACHE_PREFIXES = ['spider-shell-', 'spider-stats-'];
-const OFFLINE_FILES = ['./privacy-bootstrap.js', './connect.html', './connect.css', './connect.js', './index.html', './styles.css', './game-data.js', './rank-art.js', './app.js', './artwork.js', './spider-features.js', './collection-catalog.json', './artwork-manifest.json', './manifest.webmanifest', './icon.svg', './spider-logo.svg'];
+const SHELL = [
+  './', './index.html', './styles.css?v=60', './spider-plus.css?v=60', './game-data.js?v=2', './rank-art.js?v=4', './app.js?v=60',
+  './artwork.js?v=10', './spider-features.js?v=60', './privacy-bootstrap.js?v=2', './collection-catalog.json?v=3',
+  './artwork-manifest.json', './manifest.webmanifest', './icon.svg', './spider-logo.svg',
+  './connect.html', './connect.css', './connect.js'
+];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await Promise.allSettled(OFFLINE_FILES.map(async file => {
-      const response = await fetch(new Request(file, { cache: 'no-store' }));
+    await Promise.allSettled(SHELL.map(async file => {
+      const response = await fetch(new Request(file, { cache: 'no-cache' }));
       if (response.ok) await cache.put(file, response);
     }));
     await self.skipWaiting();
@@ -22,37 +29,47 @@ self.addEventListener('activate', event => {
   })());
 });
 
+async function refresh(cache, request, key) {
+  try {
+    // A navigation request cannot be re-sent with options, so fetch pages by URL.
+    const response = await fetch(request.mode === 'navigate' ? request.url : request, { cache: 'no-cache' });
+    if (response.ok) await cache.put(key, response.clone());
+    return response;
+  } catch (error) {
+    return null;
+  }
+}
+
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || !url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
 
-  const networkFirst = request.mode === 'navigate' || request.destination !== 'image';
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    if (networkFirst) {
-      try {
-        const response = await fetch(request, { cache: 'no-store' });
-        if (response.ok) {
-          await cache.put(request, response.clone());
-          if (request.mode === 'navigate') await cache.put('./index.html', response.clone());
-        }
-        return response;
-      } catch (error) {
-        const cached = await cache.match(request);
-        if (cached) return cached;
-        if (request.mode === 'navigate') {
-          const fallback = await cache.match('./index.html');
-          if (fallback) return fallback;
-        }
-        throw error;
-      }
+    const isPage = request.mode === 'navigate';
+    const key = isPage ? './index.html' : request;
+    const cached = isPage
+      ? (url.pathname.endsWith('connect.html') ? await cache.match(request) : await cache.match('./index.html'))
+      : await cache.match(request);
+
+    if (request.destination === 'image') {
+      if (cached) return cached;
+      const response = await fetch(request);
+      if (response.ok) cache.put(request, response.clone());
+      return response;
     }
-    const cached = await cache.match(request);
-    if (cached) return cached;
-    const response = await fetch(request);
-    if (response.ok) await cache.put(request, response.clone());
-    return response;
+
+    // Pages, scripts, styles and data: answer from cache now, update for next time.
+    if (cached) {
+      event.waitUntil(refresh(cache, request, isPage && !url.pathname.endsWith('connect.html') ? key : request));
+      return cached;
+    }
+    const fresh = await refresh(cache, request, isPage && !url.pathname.endsWith('connect.html') ? key : request);
+    if (fresh) return fresh;
+    const fallback = isPage ? await cache.match('./index.html') : null;
+    if (fallback) return fallback;
+    return new Response('Offline', { status: 503, statusText: 'Offline' });
   })());
 });
