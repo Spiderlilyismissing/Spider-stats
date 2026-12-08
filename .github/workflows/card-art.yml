@@ -1,0 +1,39 @@
+name: Player card art
+
+# Downloads the full art for every player card and commits it. Run it from the Actions tab
+# whenever new cards are added to the catalog.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/fetch_card_art.py'
+      - '.github/workflows/card-art.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: card-art
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python tools/fetch_card_art.py
+      - name: Commit new art
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add collection/cards-full collection-catalog.json
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git commit -m "Add full player card art"
+          git pull --rebase origin main
+          git push origin HEAD:main

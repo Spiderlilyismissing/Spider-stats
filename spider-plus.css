@@ -223,3 +223,19 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
   .tracker-grid+.section-head .button-row{width:100%}
 }
 .table-scroll{position:relative}
+
+/* Player cards: show the whole tall card in the grid and in the pop-up */
+.collection-card-playercard.has-full .collection-image-wrap{height:auto!important;aspect-ratio:268/640;padding:10px 10px 0;background:radial-gradient(ellipse at 50% 30%,rgba(var(--accent-rgb),.16),transparent 70%),#0e1119}
+.collection-card-playercard.has-full .collection-image-wrap img{width:100%!important;height:100%!important;max-width:none;padding:0!important;object-fit:contain;border-radius:6px}
+.collection-grid:has(.has-full.collection-card-playercard){grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.player-card-dialog.has-full-art{width:min(780px,calc(100vw - 20px))}
+.player-card-dialog.has-full-art[open]{display:grid;grid-template-columns:minmax(0,300px) 1fr;grid-template-rows:auto;align-items:stretch}
+.player-card-dialog.has-full-art form{grid-column:1/-1}
+.player-card-dialog.has-full-art .collection-dialog-art{padding:20px;min-height:0}
+.player-card-dialog.has-full-art .collection-dialog-art img{width:100%;height:auto;max-height:min(82dvh,640px);object-fit:contain;border-radius:10px;box-shadow:0 20px 50px -20px #000}
+.player-card-dialog.has-full-art .collection-dialog-copy{align-content:center}
+@media(max-width:640px){
+  .collection-grid:has(.has-full.collection-card-playercard){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .player-card-dialog.has-full-art[open]{grid-template-columns:1fr}
+  .player-card-dialog.has-full-art .collection-dialog-art img{max-height:62dvh;width:auto}
+}

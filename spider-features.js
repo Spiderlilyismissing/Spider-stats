@@ -20,6 +20,8 @@
   const data = key => catalog?.categories?.[key] || [];
 
   const patchArchive = [
+    {version:'13.11',date:'December 1, 2026',title:'Warden buff and a safer ranked queue',groups:[['Warden','Fire rate rose from 6.5 to 7 rounds per second and wall penetration went from Medium to High.'],['Hush','Several Hush bugs were fixed.'],['Fair play','From December 11, Ascendant and above players on Windows 10 need TPM 2.0 and Secure Boot turned on.'],['Season','Riot called 13.11 the last patch of the year.']]},
+    {version:'13.10',date:'November 10, 2026',title:'Sentinels and replay bookmarks',groups:[['Sentinels','Cypher Spycam, Killjoy Turret and Vyse Arc Rose now come back 45 seconds after being destroyed instead of 60.'],['Cypher','Spycam reclaim cooldown went up from 15 to 20 seconds.'],['Sage','Healing Orb targeting was improved.'],['Replays','You can now bookmark moments in replays.'],['Gauntlet: Glitched','New glitches, including a weapon-wielding Spycam and Trailblazer, plus balance changes.']]},
     {version:'13.09',date:'October 27, 2026',title:'Hush enters the protocol',groups:[['Agents','Hush joined as a Duelist.'],['Weapons','Warden recoil and follow-up spread were tuned.'],['Clarity','Ability tooltips received a wording refresh.']]},
     {version:'13.08',date:'October 13, 2026',title:'A refreshed battlefield',groups:[['Maps','Bind and Corrode entered the rotation; Ascent and Split left.'],['Corrode','Defender paths, mid cover and the A plant area were adjusted.'],['Competitive','Map Rating was added to the in-game client.']]},
     {version:'13.06',date:'September 22, 2026',title:'A new home for players',groups:[['Client','The Home and Lobby experience was refreshed.'],['Progression','Agent Mastery and Gauntlet: Glitched arrived.'],['Practice','The Practice Range became available while queueing.'],['Competitive','Ranked systems received changes.']]},
@@ -40,7 +42,7 @@
     {version:'12.01',date:'January 20, 2026',title:'Esports hub and EU security changes',groups:[['Competitive','EU Ascendant+ accounts and accounts detected for sharing needed Riot Mobile MFA to enter Competitive.'],['Esports','The VCT 2026 Esports Hub returned.'],['Stability','An Agent ability icon update issue was fixed.']]},
     {version:'12.00',date:'January 6, 2026',title:'Season 2026 begins',groups:[['Maps','Breeze returned with a major rework; Sunset left the Competitive and Deathmatch rotation.'],['Weapons & agents','The Bandit sidearm arrived alongside updates to several Agents.'],['Modes','All Random, One Site launched as a limited-time mode.'],['Replay & ranked','Custom-game replays and hidden MMR improvements were introduced.'],['Client','Home, Lobby, and Social Panel screens were refreshed.']]}
   ];
-  let selectedArchive = '13.09';
+  let selectedArchive = '13.11';
 
   const pageHead = (kicker,title,desc) => `<div class="page-header"><div class="eyebrow">${kicker}</div><h1 class="display-title">${title}</h1><p class="lead">${desc}</p></div>`;
   // Skin tiers come from the catalog's content-tier ids. Prices are typical store prices, used only for an estimate.
@@ -52,6 +54,8 @@
     '411e4a55-4e59-7757-41f0-86a53f101bb5': {name:'Ultra', vp:2475, color:'#fad663'}
   };
   const tierOf = item => TIERS[item?.tier] || null;
+  // Player cards have full tall art (fullImage) as well as the small square icon.
+  const artOf = item => item?.fullImage || item?.image || '';
   const vpOf = item => { const t = tierOf(item); return t ? t.vp * (item.weapon === 'Melee' ? 2 : 1) : 0; };
   window.spiderTierOf = tierOf; window.spiderVpOf = vpOf;
   let tierFilter = 'All';
@@ -80,7 +84,7 @@
   }
   function itemCard(item, have, wish, extraClass, label) {
     const t = tierOf(item);
-    return `<article class="collection-card ${extraClass||''} ${have.has(item.id)?'is-owned-card':''}"><button class="collection-preview" data-preview="${esc(item.id)}" aria-label="View ${esc(item.name)} details"><div class="collection-image-wrap"><img loading="lazy" decoding="async" src="${esc(item.image)}" alt="${esc(item.name)}"><span class="collection-category">${esc(item.weapon||item.group||label||'COLLECTIBLE')}</span>${t?`<span class="tier-badge" style="--tier:${t.color}">${t.name}</span>`:''}<span class="collection-zoom">VIEW ITEM ↗</span></div><span class="collection-card-name" title="${esc(item.name)}">${esc(item.name)}</span></button>${wishButton(item, wish)}<div class="collection-card-copy">${collectButton(item, have)}</div></article>`;
+    return `<article class="collection-card ${extraClass||''} ${item.fullImage?'has-full':''} ${have.has(item.id)?'is-owned-card':''}"><button class="collection-preview" data-preview="${esc(item.id)}" aria-label="View ${esc(item.name)} details"><div class="collection-image-wrap"><img loading="lazy" decoding="async" src="${esc(artOf(item))}" alt="${esc(item.name)}"><span class="collection-category">${esc(item.weapon||item.group||label||'COLLECTIBLE')}</span>${t?`<span class="tier-badge" style="--tier:${t.color}">${t.name}</span>`:''}<span class="collection-zoom">VIEW ITEM ↗</span></div><span class="collection-card-name" title="${esc(item.name)}">${esc(item.name)}</span></button>${wishButton(item, wish)}<div class="collection-card-copy">${collectButton(item, have)}</div></article>`;
   }
   function collectionResults(key) {
     const rows = filteredRows(key), have = owned(), wish = wishlist();
@@ -173,7 +177,7 @@
   }
   function patchPage() {
     const p=patchArchive.find(x=>x.version===selectedArchive)||patchArchive[0];
-    return `${pageHead('2026 RELEASE ARCHIVE','PATCH UPDATES','Browse the 2026 releases in a compact archive. Open a patch to see its main changes, grouped into clear topics.') }<section class="patch-feature card"><div class="patch-feature-art">${patchArtwork(p)}</div><div class="patch-feature-copy"><div class="card-kicker">PATCH ${esc(p.version)} · ${esc(p.date)}</div><h2>${esc(p.title)}</h2><p>${p.groups.length} topics · short in-app summaries</p></div></section><div class="patch-change-grid">${p.groups.map(([g,t])=>`<article class="patch-change"><span>${esc(g)}</span><p>${esc(t)}</p></article>`).join('')}</div><details class="patch-archive-browser"><summary>Browse all 2026 patches <span>${patchArchive.length} releases</span></summary><div class="patch-archive-list">${patchArchive.map(x=>`<button class="patch-archive-item ${x.version===p.version?'active':''}" data-archive="${esc(x.version)}"><span class="patch-archive-thumb">${patchArtwork(x)}</span><span class="patch-archive-version">PATCH ${esc(x.version)}</span><b>${esc(x.title)}</b><i>${esc(x.date)}</i></button>`).join('')}</div></details><p class="guide-source">These are original Spider Stats illustrations and concise summaries, not copied Riot patch-note artwork or full official text. Riot’s IP rules restrict game art in apps without the required permission, so official patch images are not bundled here.</p>`;
+    return `${pageHead('2026 RELEASE ARCHIVE','PATCH UPDATES','Browse every 2026 release in a compact archive. Open a patch to see its main changes, grouped into clear topics.') }<section class="patch-feature card"><div class="patch-feature-art">${patchArtwork(p)}</div><div class="patch-feature-copy"><div class="card-kicker">PATCH ${esc(p.version)} · ${esc(p.date)}</div><h2>${esc(p.title)}</h2><p>${p.groups.length} topics · short in-app summaries</p></div></section><div class="patch-change-grid">${p.groups.map(([g,t])=>`<article class="patch-change"><span>${esc(g)}</span><p>${esc(t)}</p></article>`).join('')}</div><details class="patch-archive-browser"><summary>Browse all 2026 patches <span>${patchArchive.length} releases</span></summary><div class="patch-archive-list">${patchArchive.map(x=>`<button class="patch-archive-item ${x.version===p.version?'active':''}" data-archive="${esc(x.version)}"><span class="patch-archive-thumb">${patchArtwork(x)}</span><span class="patch-archive-version">PATCH ${esc(x.version)}</span><b>${esc(x.title)}</b><i>${esc(x.date)}</i></button>`).join('')}</div></details><p class="guide-source">These are original Spider Stats illustrations and concise summaries, not copied Riot patch-note artwork or full official text. Riot’s IP rules restrict game art in apps without the required permission, so official patch images are not bundled here.</p>`;
   }
   function customRender() {
     if (!catalog && featurePages.has(activePage) && !['lore','creator'].includes(activePage) && typeof loadCatalog==='function') loadCatalog();
@@ -196,7 +200,7 @@
     const b=e.target.closest('button');if(!b)return;
     if(b.dataset.collect){const id=b.dataset.collect,have=owned();if(have.has(id))have.delete(id);else have.add(id);if(!saveSet(ownedKey,have)){toast('Browser storage is unavailable, so this was not saved.');return;}if(activePage==='inventory'&&!b.closest('dialog'))customRender();else syncItemButtons(id);return;}
     if(b.dataset.wish){const id=b.dataset.wish,wish=wishlist();if(wish.has(id))wish.delete(id);else wish.add(id);if(!saveSet(wishKey,wish)){toast('Browser storage is unavailable, so this was not saved.');return;}if(activePage==='inventory'&&activeInventory==='wishlist'&&!b.closest('dialog'))customRender();else syncItemButtons(id);return;}
-    if(b.dataset.preview){const id=b.dataset.preview,item=['guns','skinVariants','buddies','sprays','flexes','cards','bundles'].map(k=>data(k).find(x=>String(x.id)===id)).find(Boolean);const dialog=content.querySelector('#collectionDialog');if(item&&dialog){const t=tierOf(item),have=owned(),wish=wishlist();dialog.innerHTML=`<form method="dialog"><button class="collection-dialog-close" aria-label="Close item details">×</button></form><div class="collection-dialog-art"><img src="${esc(item.image)}" alt="${esc(item.name)}"></div><div class="collection-dialog-copy"><div class="eyebrow">${esc(item.weapon||item.group||'Collectible')}</div><h2>${esc(item.name)}</h2>${t?`<p class="dialog-tier" style="--tier:${t.color}"><span class="tier-badge">${t.name} tier</span> about ${vpOf(item).toLocaleString()} VP</p>`:''}<p>${esc(item.description||'Collection artwork from the Spider Stats item library.')}</p><div class="dialog-actions">${collectButton(item,have)}${wishButton(item,wish)}</div></div>`;dialog.showModal();}return;}
+    if(b.dataset.preview){const id=b.dataset.preview,item=['guns','skinVariants','buddies','sprays','flexes','cards','bundles'].map(k=>data(k).find(x=>String(x.id)===id)).find(Boolean);const dialog=content.querySelector('#collectionDialog');if(item&&dialog){const t=tierOf(item),have=owned(),wish=wishlist();dialog.classList.toggle('player-card-dialog',item.id.startsWith('card:'));dialog.classList.toggle('has-full-art',!!item.fullImage);dialog.innerHTML=`<form method="dialog"><button class="collection-dialog-close" aria-label="Close item details">×</button></form><div class="collection-dialog-art"><img src="${esc(artOf(item))}" alt="${esc(item.name)}"></div><div class="collection-dialog-copy"><div class="eyebrow">${esc(item.weapon||item.group||'Collectible')}</div><h2>${esc(item.name)}</h2>${t?`<p class="dialog-tier" style="--tier:${t.color}"><span class="tier-badge">${t.name} tier</span> about ${vpOf(item).toLocaleString()} VP</p>`:''}<p>${esc(item.description||'Collection artwork from the Spider Stats item library.')}</p><div class="dialog-actions">${collectButton(item,have)}${wishButton(item,wish)}</div></div>`;dialog.showModal();}return;}
     if(b.dataset.openCollection){activeCollection=b.dataset.openCollection;window.nav(({guns:'guns',skinVariants:'guns',buddies:'stickers',sprays:'stickers',flexes:'stickers',cards:'cards',bundles:'bundles'})[activeCollection]||'guns');return;}
     if(b.dataset.collection){activeCollection=b.dataset.collection;query='';pageNumber=0;showAllItems=false;tierFilter='All';weaponFilter='All';customRender();return;}
     if(b.id==='allItemsToggle'){showAllItems=!showAllItems;pageNumber=0;refreshResults();return;}
@@ -211,7 +215,7 @@
   });
 
   // Extend the existing selected patch theme with archived release accents.
-  const archivedAccents={'13.06':['#ff7a83','255,122,131'],'13.05':['#ff5968','255,89,104'],'13.04':['#ff8390','255,131,144'],'13.02':['#ff4b5c','255,75,92'],'13.01':['#ff6976','255,105,118'],'13.00':['#ff4655','255,70,85']};
+  const archivedAccents={'13.11':['#ff4655','255,70,85'],'13.10':['#ff5f6d','255,95,109'],'13.06':['#ff7a83','255,122,131'],'13.05':['#ff5968','255,89,104'],'13.04':['#ff8390','255,131,144'],'13.02':['#ff4b5c','255,75,92'],'13.01':['#ff6976','255,105,118'],'13.00':['#ff4655','255,70,85']};
   patchArchive.forEach(p=>{const pair=archivedAccents[p.version]||['#ff4655','255,70,85'];p.accent=pair[0];p.accentRgb=pair[1];});
 
   // Interactive team-planning board. Pins are editable player notes, not verified throws.
@@ -265,7 +269,7 @@
   // The collection list is large, so it loads when a collection page needs it or once the browser is idle.
   function loadCatalog(){
     if(catalogLoading)return catalogLoading;
-    catalogLoading=fetch('./collection-catalog.json?v=3').then(r=>{if(!r.ok)throw new Error('catalog');return r.json();}).then(x=>{catalog=x;}).catch(()=>{catalog={weapons:[],categories:{guns:[],skinVariants:[],buddies:[],sprays:[],flexes:[],cards:[],bundles:[]}};}).then(()=>{if(featurePages.has(activePage))customRender();});
+    catalogLoading=fetch('./collection-catalog.json?v=4').then(r=>{if(!r.ok)throw new Error('catalog');return r.json();}).then(x=>{catalog=x;}).catch(()=>{catalog={weapons:[],categories:{guns:[],skinVariants:[],buddies:[],sprays:[],flexes:[],cards:[],bundles:[]}};}).then(()=>{if(featurePages.has(activePage))customRender();});
     return catalogLoading;
   }
   window.spiderLoadCatalog=loadCatalog;

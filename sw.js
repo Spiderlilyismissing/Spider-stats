@@ -1,11 +1,11 @@
 /* Spider Stats service worker.
    Opens instantly from the cache, then refreshes cached files in the background
    (stale-while-revalidate). Images are cache-first because they never change. */
-const CACHE_NAME = 'spider-stats-v63';
+const CACHE_NAME = 'spider-stats-v64';
 const CACHE_PREFIXES = ['spider-shell-', 'spider-stats-'];
 const SHELL = [
-  './', './index.html', './styles.css?v=63', './spider-plus.css?v=63', './game-data.js?v=3', './rank-art.js?v=4', './app.js?v=63',
-  './artwork.js?v=11', './spider-features.js?v=63', './privacy-bootstrap.js?v=3', './collection-catalog.json?v=3',
+  './', './index.html', './styles.css?v=64', './spider-plus.css?v=64', './game-data.js?v=3', './rank-art.js?v=4', './app.js?v=64',
+  './artwork.js?v=11', './spider-features.js?v=64', './privacy-bootstrap.js?v=3', './collection-catalog.json?v=4',
   './artwork-manifest.json?v=2', './manifest.webmanifest', './icon.svg', './spider-logo.svg', './icons/icon-192.png', './icons/apple-touch-icon.png',
   './connect.html', './connect.css', './connect.js', './download.html', './download.js', './icons/icon-512.png'
 ];
